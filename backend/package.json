@@ -1,0 +1,17 @@
+{
+  "name": "tailguard-backend",
+  "version": "1.0.0",
+  "description": "TailGuard — Grounded Zero-Hallucination Solana Long-Tail Due Diligence & Rug-Pull Sentinel Engine + MCP Server",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.mjs",
+    "mcp": "node src/mcp-server.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:integration": "node --test tests/integration.test.mjs",
+    "test": "node --test tests/unit.test.mjs tests/integration.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+}
+
+/* Crisp custom scrollbars for obsidian code & JSON inspection blocks */
+.obsidian-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.obsidian-scroll::-webkit-scrollbar-track {
+  background: #14161e;
+}
+
+.obsidian-scroll::-webkit-scrollbar-thumb {
+  background: #2f3547;
+  border-radius: 9999px;
+}
+
+.obsidian-scroll::-webkit-scrollbar-thumb:hover {
+  background: #434b63;
+}
