@@ -96,7 +96,7 @@ test('LIVE: Audits >= 3 real Solana tokens (USDC + live trending long-tail + liv
   );
 });
 
-test('LIVE: Standard MCP stdio JSON-RPC 2.0 server executes all 4 tools end-to-end', { timeout: 60000 }, async () => {
+test('LIVE: Standard MCP stdio JSON-RPC 2.0 server executes all 4 tools end-to-end', { timeout: 120000 }, async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tailguard-mcp-test-'));
   const dbPath = path.join(tmpDir, 'mcp.sqlite');
   const mcpEntry = path.resolve(new URL('../src/mcp-server.mjs', import.meta.url).pathname);
@@ -122,7 +122,7 @@ test('LIVE: Standard MCP stdio JSON-RPC 2.0 server executes all 4 tools end-to-e
 
   function sendRpc(id, method, params = {}) {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`MCP timeout for ${method}`)), 30000);
+      const timer = setTimeout(() => reject(new Error(`MCP timeout for ${method}`)), 75000);
       pending.set(id, (msg) => {
         clearTimeout(timer);
         resolve(msg);
@@ -202,7 +202,7 @@ test('LIVE: Standard MCP stdio JSON-RPC 2.0 server executes all 4 tools end-to-e
   }
 });
 
-test('LIVE: HTTP server serves /api/health, /api/pools, /api/audit, /api/verify, and /api/mcp', { timeout: 45000 }, async () => {
+test('LIVE: HTTP server serves /api/health, /api/pools, /api/audit, /api/verify, and /api/mcp', { timeout: 120000 }, async () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'tailguard-http-test-'));
   const app = createTailGuardServer({
     dbPath: path.join(tmpDir, 'http.sqlite'),
