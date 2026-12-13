@@ -104,6 +104,7 @@ function serveStatic(req, res, webDistDir, pathname) {
           'Content-Length': end - start + 1,
           'Cache-Control': cacheControl,
         });
+        if (req.method === 'HEAD') { res.end(); return; }
         fs.createReadStream(targetFile, { start, end }).pipe(res);
         return;
       }
@@ -116,6 +117,7 @@ function serveStatic(req, res, webDistDir, pathname) {
     'Accept-Ranges': 'bytes',
     'Cache-Control': cacheControl,
   });
+  if (req.method === 'HEAD') { res.end(); return; }
   fs.createReadStream(targetFile).pipe(res);
 }
 
@@ -356,7 +358,7 @@ export function createTailGuardServer(overrides = {}) {
       }
 
       // Static frontend SPA fallback
-      if (req.method === 'GET' && !pathname.startsWith('/api/')) {
+      if ((req.method === 'GET' || req.method === 'HEAD') && !pathname.startsWith('/api/')) {
         return serveStatic(req, res, config.webDistDir, pathname);
       }
 

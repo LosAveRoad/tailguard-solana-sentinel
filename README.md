@@ -5,6 +5,7 @@
 - **Live App**: https://tailguard.fableim.lol
 - **Live MCP HTTP Endpoint (`POST`)**: https://tailguard.fableim.lol/api/mcp
 - **Live Health Check**: https://tailguard.fableim.lol/api/health
+- **Narrated 1080p Demo Video (`2:01`)**: https://tailguard.fableim.lol/demo.mp4
 - **3-Minute Demo Script**: [`DEMO_SCRIPT_3MIN.md`](DEMO_SCRIPT_3MIN.md)
 
 Every day, thousands of SPL and Token-2022 tokens launch across PumpSwap, Pump.fun, Raydium, Orca, and Meteora. Traders and autonomous AI agents get burned by active mint/freeze authorities, Token-2022 `permanentDelegate` or `transferHook` backdoors, whale concentration, and micro-trade volume-bot churn — while generic LLM security bots routinely hallucinate metrics.
